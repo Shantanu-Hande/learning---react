@@ -1,8 +1,11 @@
-import LudoBox from "./components/LudoBox"
+
+import ToDoList from "./components/ToDoList"
 
 const App = () => {
   return (
-    <div className="min-h-screen flex justify-center items-center"><LudoBox/></div>
+    <div className="min-h-screen flex justify-center p-5">
+      <ToDoList/>
+    </div>
   )
 }
 
