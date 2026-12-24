@@ -3,7 +3,7 @@ import ToDoList from "./components/ToDoList"
 
 const App = () => {
   return (
-    <div className="min-h-screen flex justify-center p-5">
+    <div className="min-h-screen w-full flex justify-center p-5">
       <ToDoList/>
     </div>
   )

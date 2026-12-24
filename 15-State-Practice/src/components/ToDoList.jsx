@@ -1,18 +1,23 @@
 import { useState } from "react";
+import Card from "./Card";
 
 const ToDoList = () => {
 
     const [task,setTask] = useState([]);
-    const [input,setInput] = useState("");
-    const [editIndex, setEditIndex] = useState(null);
-    const [editInput, setEditInput] = useState("");
+    const [input,setInput] = useState({});
+    // const [editIndex, setEditIndex] = useState(null);
+    // const [editInput, setEditInput] = useState("");
 
     const addTask = () => {
-        if(!input.trim()) return;
+        if(!(input.heading.trim() && input.description.trim())) return ;
         setTask((prevTask) => [
-            ...prevTask, input
+            ...prevTask,input
         ])
-        setInput("");
+        setInput({
+            heading : "",
+            description : "",
+        });
+
     }
 
     const deleteTask = (index) => {
@@ -21,81 +26,57 @@ const ToDoList = () => {
         )
     }
 
-    const editTask = (index) => {
-        setEditIndex(index)
-        setEditInput(task[index])
-    }
+    // const editTask = (index) => {
+    //     setEditIndex(index)
+    //     setEditInput(task[index])
+    // }
 
-    const saveTask = () => {
-        setTask((prevTask) =>
-            prevTask.map((el, i) =>
-                i === editIndex ? editInput.trim() : el
-            )
-        );
-        setEditIndex(null);
-        setEditInput("");
-    };
+    // const saveTask = () => {
+    //     setTask((prevTask) =>
+    //         prevTask.map((el, i) =>
+    //             i === editIndex ? editInput.trim() : el
+    //         )
+    //     );
+    //     setEditIndex(null);
+    //     setEditInput("");
+    // };
 
   return (
-    <div className="flex flex-col gap-2 p-4 text-xl">
-        <div className="flex items-center gap-4">
+    <div className="flex flex-col w-full gap-2 p-4 text-xl">
+        <div className="flex flex-col p-2 items-center gap-5">
             <input 
                 type="text" 
-                placeholder="Enter Task"
-                className=" rounded-2xl px-4 py-2"
-                value = {input}
-                onChange={(e) => setInput(e.target.value)}
+                placeholder="Enter Heading"
+                className=" rounded-2xl outline-none border-1 px-4 py-2"
+                value = {input.heading}
+                onChange={(e) => setInput(prev => ({
+                    ...prev,
+                    heading : e.target.value
+                }))}
+            />
+
+            <input 
+                type="text" 
+                placeholder="Enter Description"
+                className=" rounded-2xl outline-none border-1 px-4 py-2"
+                value = {input.description}
+                onChange={(e) => setInput(prev => ({
+                    ...prev,
+                    description : e.target.value
+                }))}
             />
 
             <button 
-                className="px-4 py-2 bg-red-600 border-1 rounded-2xl"
+                className="px-6 py-2 bg-red-600 border-1 rounded-2xl"
                 onClick={addTask}>
                 Add
             </button>
         </div>
-        <div className="mt-6">
-            <ol className="list-decimal list-inside flex flex-col items-start gap-4">
-                {task.map((el,index) =>  
-                    <li 
-                        className="flex justify-between font-bold w-full"
-                        key={index} >
-                        {editIndex === index ? (
-                            <input
-                                type="text"
-                                value={editInput}
-                                onChange={(e) => setEditInput(e.target.value)}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter") {
-                                        saveTask();
-                                    }
-                                    if (e.key === "Escape") {
-                                        setEditIndex(null);
-                                        setEditInput("");
-                                    }
-                                }}
-                            />
-                            ) : (
-                            <span>{el}</span>
-                        )}
 
-                       <div className="flex justify-center gap-2">
-                            <button 
-                                className="px-2 py-1 bg-red-600 border-1 text-sm rounded-2xl"
-                                onClick={() => editTask(index)}
-                                >
-                                Edit
-                            </button>
-
-                            <button 
-                                className="px-2 py-1 bg-red-600 border-1 text-sm rounded-2xl"
-                                onClick={() => deleteTask(index)}
-                                >
-                                Delete
-                            </button>
-                       </div>
-                    </li>
-                )}
-            </ol>
+        <div className="  flex flex-wrap justify-center gap-4 mt-6">
+            {task.map((el,index) =>  
+                <Card key={index} index={index} task={el} deleteTask={deleteTask}/>
+            )}
         </div>
     </div>
   )
